@@ -1,0 +1,245 @@
+{
+  "note": "Practice data written for this course. Edge records: 12 has a 60 character title, 19 has no details, 23 has an amount of 0. Record 8 belongs to account 4.",
+  "items": [
+    {
+      "id": 1,
+      "owner_id": 1,
+      "title": "Solar oven prototype",
+      "details": "Needs one outlet and a table.",
+      "status": "new",
+      "amount": 2
+    },
+    {
+      "id": 2,
+      "owner_id": 2,
+      "title": "Water filter from sand and charcoal",
+      "details": "Needs one outlet and a table.",
+      "status": "approved",
+      "amount": 1
+    },
+    {
+      "id": 3,
+      "owner_id": 4,
+      "title": "Bake time and altitude study",
+      "details": "Needs one outlet and a table.",
+      "status": "new",
+      "amount": 3
+    },
+    {
+      "id": 4,
+      "owner_id": 3,
+      "title": "Bridge built from craft sticks",
+      "details": "Needs one outlet and a table.",
+      "status": "declined",
+      "amount": 4
+    },
+    {
+      "id": 5,
+      "owner_id": 5,
+      "title": "Plant growth under colored light",
+      "details": "Needs one outlet and a table.",
+      "status": "approved",
+      "amount": 1
+    },
+    {
+      "id": 6,
+      "owner_id": 6,
+      "title": "Wind turbine blade shapes",
+      "details": "Needs one outlet and a table.",
+      "status": "new",
+      "amount": 2
+    },
+    {
+      "id": 7,
+      "owner_id": 2,
+      "title": "Paper airplane lift test",
+      "details": "Needs one outlet and a table.",
+      "status": "new",
+      "amount": 2
+    },
+    {
+      "id": 8,
+      "owner_id": 4,
+      "title": "O'Neil family garden moisture sensor",
+      "details": "Needs one outlet and a table.",
+      "status": "approved",
+      "amount": 1
+    },
+    {
+      "id": 9,
+      "owner_id": 7,
+      "title": "Rain gauge with a phone camera",
+      "details": "Needs one outlet and a table.",
+      "status": "new",
+      "amount": 3
+    },
+    {
+      "id": 10,
+      "owner_id": 8,
+      "title": "Recycled plastic bricks",
+      "details": "Needs one outlet and a table.",
+      "status": "declined",
+      "amount": 4
+    },
+    {
+      "id": 11,
+      "owner_id": 9,
+      "title": "Sound levels in the cafeteria",
+      "details": "Needs one outlet and a table.",
+      "status": "approved",
+      "amount": 2
+    },
+    {
+      "id": 12,
+      "owner_id": 1,
+      "title": "Mapping the wifi dead zones in our school with a phone meter",
+      "details": "Needs one outlet and a table.",
+      "status": "new",
+      "amount": 1
+    },
+    {
+      "id": 13,
+      "owner_id": 3,
+      "title": "Composting speed with worms",
+      "details": "Needs one outlet and a table.",
+      "status": "new",
+      "amount": 3
+    },
+    {
+      "id": 14,
+      "owner_id": 5,
+      "title": "Hand crank phone charger",
+      "details": "Needs one outlet and a table.",
+      "status": "approved",
+      "amount": 2
+    },
+    {
+      "id": 15,
+      "owner_id": 4,
+      "title": "Baking soda volcano, measured",
+      "details": "Needs one outlet and a table.",
+      "status": "new",
+      "amount": 1
+    },
+    {
+      "id": 16,
+      "owner_id": 6,
+      "title": "Traffic counts at the drop off loop",
+      "details": "Needs one outlet and a table.",
+      "status": "declined",
+      "amount": 4
+    },
+    {
+      "id": 17,
+      "owner_id": 7,
+      "title": "Bird feeder camera",
+      "details": "Needs one outlet and a table.",
+      "status": "approved",
+      "amount": 2
+    },
+    {
+      "id": 18,
+      "owner_id": 8,
+      "title": "Ice melt with different salts",
+      "details": "Needs one outlet and a table.",
+      "status": "new",
+      "amount": 1
+    },
+    {
+      "id": 19,
+      "owner_id": 9,
+      "title": "Bike light from old parts",
+      "details": "",
+      "status": "new",
+      "amount": 3
+    },
+    {
+      "id": 20,
+      "owner_id": 1,
+      "title": "Pendulum clock model",
+      "details": "Needs one outlet and a table.",
+      "status": "approved",
+      "amount": 2
+    },
+    {
+      "id": 21,
+      "owner_id": 2,
+      "title": "Sun dial on the track",
+      "details": "Needs one outlet and a table.",
+      "status": "new",
+      "amount": 1
+    },
+    {
+      "id": 22,
+      "owner_id": 3,
+      "title": "Egg drop lander",
+      "details": "Needs one outlet and a table.",
+      "status": "declined",
+      "amount": 2
+    },
+    {
+      "id": 23,
+      "owner_id": 5,
+      "title": "Solar car race entry",
+      "details": "Needs one outlet and a table.",
+      "status": "approved",
+      "amount": 0
+    },
+    {
+      "id": 24,
+      "owner_id": 6,
+      "title": "Mold growth on different breads",
+      "details": "Needs one outlet and a table.",
+      "status": "new",
+      "amount": 3
+    },
+    {
+      "id": 25,
+      "owner_id": 7,
+      "title": "Pinhole camera",
+      "details": "Needs one outlet and a table.",
+      "status": "new",
+      "amount": 1
+    },
+    {
+      "id": 26,
+      "owner_id": 8,
+      "title": "Wave tank for tides",
+      "details": "Needs one outlet and a table.",
+      "status": "approved",
+      "amount": 4
+    },
+    {
+      "id": 27,
+      "owner_id": 9,
+      "title": "Battery from lemons",
+      "details": "Needs one outlet and a table.",
+      "status": "new",
+      "amount": 2
+    },
+    {
+      "id": 28,
+      "owner_id": 1,
+      "title": "Kite stability study",
+      "details": "Needs one outlet and a table.",
+      "status": "declined",
+      "amount": 1
+    },
+    {
+      "id": 29,
+      "owner_id": 2,
+      "title": "Insulated lunch box test",
+      "details": "Needs one outlet and a table.",
+      "status": "approved",
+      "amount": 2
+    },
+    {
+      "id": 30,
+      "owner_id": 3,
+      "title": "Shadow length log",
+      "details": "Needs one outlet and a table.",
+      "status": "new",
+      "amount": 3
+    }
+  ]
+}

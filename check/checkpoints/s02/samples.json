@@ -1,0 +1,22 @@
+{
+ "tag": "s02",
+ "register": [
+  {
+   "asset": "the officer accounts",
+   "wrong": "anyone who reads the sticky note in the club room can sign in as an officer and approve or decline sign ups",
+   "cia": "I"
+  },
+  {
+   "asset": "the sign up data",
+   "wrong": "the only copy is on the treasurer's laptop, so it's gone if that laptop breaks or is lost",
+   "cia": "A"
+  },
+  {
+   "asset": "members' allergy notes",
+   "wrong": "health details typed into bake sale sign ups can be read by people who shouldn't see them",
+   "cia": "C"
+  }
+ ],
+ "files": {},
+ "stubs": {}
+}

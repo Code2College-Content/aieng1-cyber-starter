@@ -1,0 +1,245 @@
+{
+  "note": "Practice data written for this course. Edge records: 12 has a 60 character title, 19 has no details, 23 has an amount of 0. Record 8 belongs to account 4.",
+  "items": [
+    {
+      "id": 1,
+      "owner_id": 1,
+      "title": "Bake sale table, Saturday morning",
+      "details": "Bring a water bottle.",
+      "status": "new",
+      "amount": 2
+    },
+    {
+      "id": 2,
+      "owner_id": 2,
+      "title": "Field trip to the science museum",
+      "details": "Bring a water bottle.",
+      "status": "approved",
+      "amount": 4
+    },
+    {
+      "id": 3,
+      "owner_id": 4,
+      "title": "Bake sale setup crew",
+      "details": "Bring a water bottle.",
+      "status": "new",
+      "amount": 1
+    },
+    {
+      "id": 4,
+      "owner_id": 3,
+      "title": "Robot build night, week one",
+      "details": "Bring a water bottle.",
+      "status": "declined",
+      "amount": 3
+    },
+    {
+      "id": 5,
+      "owner_id": 5,
+      "title": "Car wash fundraiser",
+      "details": "Bring a water bottle.",
+      "status": "approved",
+      "amount": 6
+    },
+    {
+      "id": 6,
+      "owner_id": 6,
+      "title": "Regional robotics meet",
+      "details": "Bring a water bottle.",
+      "status": "new",
+      "amount": 2
+    },
+    {
+      "id": 7,
+      "owner_id": 2,
+      "title": "Club photo day",
+      "details": "Bring a water bottle.",
+      "status": "new",
+      "amount": 1
+    },
+    {
+      "id": 8,
+      "owner_id": 4,
+      "title": "Dee O'Neil, bake sale cashbox",
+      "details": "Bring a water bottle.",
+      "status": "approved",
+      "amount": 1
+    },
+    {
+      "id": 9,
+      "owner_id": 7,
+      "title": "Soldering safety workshop",
+      "details": "Bring a water bottle.",
+      "status": "new",
+      "amount": 2
+    },
+    {
+      "id": 10,
+      "owner_id": 8,
+      "title": "Spring showcase booth",
+      "details": "Bring a water bottle.",
+      "status": "declined",
+      "amount": 3
+    },
+    {
+      "id": 11,
+      "owner_id": 9,
+      "title": "Parent night demo table",
+      "details": "Bring a water bottle.",
+      "status": "approved",
+      "amount": 4
+    },
+    {
+      "id": 12,
+      "owner_id": 1,
+      "title": "Robot build night, week two, extra hours for the drive teams",
+      "details": "Bring a water bottle.",
+      "status": "new",
+      "amount": 2
+    },
+    {
+      "id": 13,
+      "owner_id": 3,
+      "title": "Coding club joint meeting",
+      "details": "Bring a water bottle.",
+      "status": "new",
+      "amount": 5
+    },
+    {
+      "id": 14,
+      "owner_id": 5,
+      "title": "Library maker day",
+      "details": "Bring a water bottle.",
+      "status": "approved",
+      "amount": 1
+    },
+    {
+      "id": 15,
+      "owner_id": 4,
+      "title": "Bake sale cleanup crew",
+      "details": "Bring a water bottle.",
+      "status": "new",
+      "amount": 2
+    },
+    {
+      "id": 16,
+      "owner_id": 6,
+      "title": "Sponsor thank you cards",
+      "details": "Bring a water bottle.",
+      "status": "declined",
+      "amount": 1
+    },
+    {
+      "id": 17,
+      "owner_id": 7,
+      "title": "Arena setup for the scrimmage",
+      "details": "Bring a water bottle.",
+      "status": "approved",
+      "amount": 3
+    },
+    {
+      "id": 18,
+      "owner_id": 8,
+      "title": "Mentor visit, Thursday",
+      "details": "Bring a water bottle.",
+      "status": "new",
+      "amount": 2
+    },
+    {
+      "id": 19,
+      "owner_id": 9,
+      "title": "Recycling drive",
+      "details": "",
+      "status": "new",
+      "amount": 1
+    },
+    {
+      "id": 20,
+      "owner_id": 1,
+      "title": "Trophy case cleanup",
+      "details": "Bring a water bottle.",
+      "status": "approved",
+      "amount": 2
+    },
+    {
+      "id": 21,
+      "owner_id": 2,
+      "title": "Middle school outreach visit",
+      "details": "Bring a water bottle.",
+      "status": "new",
+      "amount": 4
+    },
+    {
+      "id": 22,
+      "owner_id": 3,
+      "title": "Season kickoff picnic",
+      "details": "Bring a water bottle.",
+      "status": "declined",
+      "amount": 6
+    },
+    {
+      "id": 23,
+      "owner_id": 5,
+      "title": "Hallway poster crew",
+      "details": "Bring a water bottle.",
+      "status": "approved",
+      "amount": 0
+    },
+    {
+      "id": 24,
+      "owner_id": 6,
+      "title": "Robot repair clinic",
+      "details": "Bring a water bottle.",
+      "status": "new",
+      "amount": 3
+    },
+    {
+      "id": 25,
+      "owner_id": 7,
+      "title": "End of year banquet",
+      "details": "Bring a water bottle.",
+      "status": "new",
+      "amount": 5
+    },
+    {
+      "id": 26,
+      "owner_id": 8,
+      "title": "Summer camp helpers",
+      "details": "Bring a water bottle.",
+      "status": "approved",
+      "amount": 2
+    },
+    {
+      "id": 27,
+      "owner_id": 9,
+      "title": "Budget meeting",
+      "details": "Bring a water bottle.",
+      "status": "new",
+      "amount": 1
+    },
+    {
+      "id": 28,
+      "owner_id": 1,
+      "title": "Supply run to the hardware store",
+      "details": "Bring a water bottle.",
+      "status": "declined",
+      "amount": 2
+    },
+    {
+      "id": 29,
+      "owner_id": 2,
+      "title": "Pit crew practice",
+      "details": "Bring a water bottle.",
+      "status": "approved",
+      "amount": 3
+    },
+    {
+      "id": 30,
+      "owner_id": 3,
+      "title": "Club elections",
+      "details": "Bring a water bottle.",
+      "status": "new",
+      "amount": 1
+    }
+  ]
+}

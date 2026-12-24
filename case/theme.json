@@ -1,0 +1,18 @@
+{
+  "option": "a",
+  "name": "Club Desk",
+  "tagline": "Sign ups for the robotics club's events",
+  "item": "sign up",
+  "items": "sign ups",
+  "member": "member",
+  "members": "members",
+  "staff": "officer",
+  "staff_plural": "officers",
+  "number": "seats",
+  "owner": "the club's sponsor",
+  "organization": "the club",
+  "nothing_yet": "No sign ups yet.",
+  "watch_expect": "fay",
+  "pitch": "Members sign up for your club's events. Officers approve them.",
+  "source": "Written for this course. Every name and every password in it is made up."
+}

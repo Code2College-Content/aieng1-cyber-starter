@@ -1,0 +1,10 @@
+2026-03-15 09:02:00 dee GET /items ok
+2026-03-15 09:03:10 cleo POST /login refused
+2026-03-15 09:03:40 cleo POST /login ok
+2026-03-15 09:10:00 kwame POST /items ok
+2026-03-15 09:30:00 hana POST /login refused
+2026-03-15 09:45:00 hana POST /login refused
+2026-03-15 10:00:00 hana POST /login refused
+2026-03-15 10:15:00 hana POST /login refused
+2026-03-15 10:30:00 hana POST /login refused
+2026-03-15 10:31:00 hana POST /login ok

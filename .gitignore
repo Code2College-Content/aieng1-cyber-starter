@@ -1,0 +1,10 @@
+# Made again by python go.py reset, never saved
+app.db
+baseline.db
+*.db
+logs/
+.break
+.env
+__pycache__/
+*.pyc
+case/mine.json.broken

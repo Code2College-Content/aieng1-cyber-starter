@@ -1,0 +1,89 @@
+{
+  "note": "Practice data written for this course. Every name and every password here is made up. Edge accounts: 4 has an apostrophe, 7 has a one word name, 9 has accents, 10 has no records. Accounts 2 and 5 share one practice password.",
+  "accounts": [
+    {
+      "id": 1,
+      "username": "ari",
+      "display_name": "Ari Bell",
+      "role": "member",
+      "password": "maple71"
+    },
+    {
+      "id": 2,
+      "username": "ben",
+      "display_name": "Ben Ortiz",
+      "role": "member",
+      "password": "sunflower42"
+    },
+    {
+      "id": 3,
+      "username": "cleo",
+      "display_name": "Cleo Park",
+      "role": "member",
+      "password": "river08"
+    },
+    {
+      "id": 4,
+      "username": "dee",
+      "display_name": "Dee O'Neil",
+      "role": "member",
+      "password": "lantern19"
+    },
+    {
+      "id": 5,
+      "username": "eli",
+      "display_name": "Eli Grant",
+      "role": "member",
+      "password": "sunflower42"
+    },
+    {
+      "id": 6,
+      "username": "fay",
+      "display_name": "Fay Moss",
+      "role": "member",
+      "password": "pebble33"
+    },
+    {
+      "id": 7,
+      "username": "kwame",
+      "display_name": "Kwame",
+      "role": "member",
+      "password": "harbor56"
+    },
+    {
+      "id": 8,
+      "username": "hana",
+      "display_name": "Hana Reyes",
+      "role": "member",
+      "password": "comet24"
+    },
+    {
+      "id": 9,
+      "username": "zoe",
+      "display_name": "Zoë Núñez",
+      "role": "member",
+      "password": "willow90"
+    },
+    {
+      "id": 10,
+      "username": "mo",
+      "display_name": "Mo Hart",
+      "role": "member",
+      "password": "cedar12"
+    },
+    {
+      "id": 11,
+      "username": "rosa",
+      "display_name": "Rosa Lind",
+      "role": "staff",
+      "password": "orchid65"
+    },
+    {
+      "id": 12,
+      "username": "sam",
+      "display_name": "Sam Quill",
+      "role": "staff",
+      "password": "thistle47"
+    }
+  ]
+}

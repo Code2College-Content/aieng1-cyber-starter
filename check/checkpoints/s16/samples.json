@@ -1,0 +1,102 @@
+{
+ "tag": "s16",
+ "register": [
+  {
+   "asset": "the officer accounts",
+   "wrong": "anyone who reads the sticky note in the club room can sign in as an officer and approve or decline sign ups",
+   "cia": "I",
+   "likelihood": "High",
+   "impact": "High",
+   "reason": "The password is on a sticky note in a room every member can walk into.",
+   "decision": "reduce",
+   "residual": "High",
+   "residual_reason": "Planned. Each officer needs their own password, and until then the shared one is still on the note."
+  },
+  {
+   "asset": "the sign up data",
+   "wrong": "the only copy is on the treasurer's laptop, so it's gone if that laptop breaks or is lost",
+   "cia": "A",
+   "likelihood": "Medium",
+   "impact": "High",
+   "reason": "One laptop failing would wipe out every sign up and the club has no copy.",
+   "decision": "reduce",
+   "residual": "High",
+   "residual_reason": "Planned. A weekly copy on a second drive means a lost laptop costs a week of sign ups, not all of them."
+  },
+  {
+   "asset": "members' allergy notes",
+   "wrong": "health details typed into bake sale sign ups can be read by people who shouldn't see them",
+   "cia": "C",
+   "likelihood": "Medium",
+   "impact": "Medium",
+   "reason": "Health details are private and anyone with an officer sign in can read them.",
+   "decision": "avoid"
+  },
+  {
+   "asset": "the search route, GET /items, in desk/routes.py",
+   "wrong": "Injection. The search joins the typed text into the query, so the right text returns every member's sign ups",
+   "cia": "C",
+   "finding": "W1",
+   "likelihood": "High",
+   "impact": "High",
+   "reason": "One typed search line gives any member every other member's sign ups.",
+   "decision": "reduce",
+   "residual": "Low",
+   "residual_reason": "Done. The query binds the text now, and a new query written the old way could bring it back."
+  },
+  {
+   "asset": "GET /items/<id>, item_detail in desk/routes.py",
+   "wrong": "Broken Access Control. Any signed in member can open any sign up by its number",
+   "cia": "C",
+   "finding": "W2",
+   "likelihood": "High",
+   "impact": "Medium",
+   "reason": "Any member who changes the number in the address reads someone else's sign up.",
+   "decision": "reduce"
+  },
+  {
+   "asset": "GET /staff/items and POST /staff/items/<id>/status, in desk/routes.py",
+   "wrong": "Broken Access Control. Any signed in member can list everyone's sign ups and approve or decline them",
+   "cia": "C",
+   "finding": "W3",
+   "likelihood": "Medium",
+   "impact": "High",
+   "reason": "A member who finds the officer address can approve or decline every sign up.",
+   "decision": "reduce"
+  },
+  {
+   "asset": "set_password and check_password in desk/auth.py",
+   "wrong": "Cryptographic Failures. Every password is stored exactly as typed, so anyone who reads the accounts table reads every password",
+   "cia": "C",
+   "finding": "W4",
+   "likelihood": "Medium",
+   "impact": "High",
+   "reason": "Session 4 showed one way to read a table, and every password in it was readable as typed.",
+   "decision": "reduce"
+  },
+  {
+   "asset": "the title and details of every sign up",
+   "wrong": "any signed in member can change anyone's sign up by its number",
+   "cia": "I",
+   "finding": "W6",
+   "likelihood": "Medium",
+   "impact": "Medium",
+   "reason": "A member has to guess a number, and then they can rewrite anyone's sign up.",
+   "decision": "reduce",
+   "residual": "Medium",
+   "residual_reason": "Planned. The edit route needs the same two lines the item route has."
+  }
+ ],
+ "files": {
+  "case/surface.md": "# Surface map\n\nEvery way into the app: one row per route. Today is who can call it now. Should is who ought to be able to.\n\n| Route | Method | Input it reads | Today | Should |\n|---|---|---|---|---|\n| /health | GET | nothing | anyone | anyone |\n| /items/<id> | GET | id in the URL | any signed in member | the owner and staff |\n| /staff/items | GET | nothing | any signed in member | staff only |\n| /items | POST | title, details, amount, status | any signed in member | any signed in member |\n| / | GET | nothing | anyone | anyone |\n| /login | POST | username and password | anyone | anyone |\n| /logout | POST | nothing | anyone | anyone |\n| /items | GET | q, the search text | any signed in member | the owner |\n| /items/<id>/edit | POST | id in the URL, title, details | any signed in member | the owner |\n| /staff/items/<id>/status | POST | id in the URL, status | any signed in member | staff only |\n",
+  "case/scan.md": "# Scan for the five unsafe patterns (session 13)\n\nWrite found or not found after each pattern, and quote the exact line in backticks.\n\n- A query built by joining text: not found\n- Trusting an id from the request: not found\n- A password kept or logged as typed: not found\n- Detail shown to the user on an error: found `return jsonify(error=str(error)), 500`\n- A secret typed into the code: not found, the key is random at every start `app.secret_key = secrets.token_hex(16)`\n",
+  "case/findings/W1.md": "# W1: A search can return items that aren't yours\n\nWhat is wrong: Injection. The search joins the typed text into the query, so the right text returns every member's sign ups\nWhere: the search route, GET /items, in desk/routes.py\nWhy it matters: any member could read every other member's sign ups, allergy notes included\n\n## Evidence, saved by python go.py prove save\n\nBefore is the app as given (baseline). After is mine.\n\n    W1  baseline  OPEN    the misuse got 27 rows that aren't dee's\n    W1  mine      CLOSED  misuse refused, normal case passes\n",
+  "case/findings/W2.md": "# W2: Any account can read any item\n\nWhat is wrong: Broken Access Control. Any signed in member can open any sign up by its number\nWhere: GET /items/<id>, item_detail in desk/routes.py\nWhy it matters: a member can read other members' sign ups and allergy notes just by changing a number\n\n## Evidence, saved by python go.py prove save\n\nBefore is the app as given (baseline). After is mine.\n\n    W2  baseline  OPEN    kwame read item 8, which dee owns\n    W2  mine      CLOSED  misuse refused, normal case passes\n",
+  "case/findings/W3.md": "# W3: The staff routes are open to members\n\nWhat is wrong: Broken Access Control. Any signed in member can list everyone's sign ups and approve or decline them\nWhere: GET /staff/items and POST /staff/items/<id>/status, in desk/routes.py\nWhy it matters: any member could see every sign up and set its status, so the officers lose control\n\n## Evidence, saved by python go.py prove save\n\nBefore is the app as given (baseline). After is mine.\n\n    W3  baseline  OPEN    a member used 2 of 2 staff routes\n    W3  mine      CLOSED  misuse refused, normal case passes\n",
+  "case/findings/W4.md": "# W4: Passwords are stored as typed\n\nWhat is wrong: Cryptographic Failures. Every password is stored exactly as typed, so anyone who reads the accounts table reads every password\nWhere: set_password and check_password in desk/auth.py\nWhy it matters: members reuse passwords, so one copied table would hand over their passwords for other sites too\n\n## Evidence, saved by python go.py prove save\n\nBefore is the app as given (baseline). After is mine.\n\n    W4  baseline  OPEN    a stored value is the password as typed, or two accounts with one password look the same\n    W4  mine      CLOSED  misuse refused, normal case passes\n"
+ },
+ "stubs": {
+  "case/surface.md": "# Surface map\n\nEvery way into the app: one row per route. Today is who can call it now. Should is who ought to be able to.\n\n| Route | Method | Input it reads | Today | Should |\n|---|---|---|---|---|\n| /health | GET | nothing | anyone | anyone |\n| /items/<id> | GET | ? | ? | ? |\n| /staff/items | GET | ? | ? | ? |\n| /items | POST | ? | ? | ? |\n",
+  "case/scan.md": "# Scan for the five unsafe patterns (session 13)\n\nWrite found or not found after each pattern, and quote the exact line in backticks.\n\n- A query built by joining text:\n- Trusting an id from the request:\n- A password kept or logged as typed:\n- Detail shown to the user on an error:\n- A secret typed into the code:\n"
+ }
+}

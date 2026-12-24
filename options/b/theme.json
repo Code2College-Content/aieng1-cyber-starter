@@ -1,0 +1,18 @@
+{
+  "option": "b",
+  "name": "Showcase Desk",
+  "tagline": "Entries for the school STEAM showcase",
+  "item": "entry",
+  "items": "entries",
+  "member": "entrant",
+  "members": "entrants",
+  "staff": "judge",
+  "staff_plural": "judges",
+  "number": "team size",
+  "owner": "the showcase organizer",
+  "organization": "the showcase",
+  "nothing_yet": "No entries yet.",
+  "watch_expect": "fay",
+  "pitch": "Students enter projects in a school STEAM showcase. Judges review them.",
+  "source": "Written for this course. Every name and every password in it is made up."
+}

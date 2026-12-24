@@ -1,0 +1,18 @@
+{
+  "option": "c",
+  "name": "Shop Desk",
+  "tagline": "Orders for a small neighborhood shop",
+  "item": "order",
+  "items": "orders",
+  "member": "customer",
+  "members": "customers",
+  "staff": "manager",
+  "staff_plural": "managers",
+  "number": "quantity",
+  "owner": "the shop's owner",
+  "organization": "the shop",
+  "nothing_yet": "No orders yet.",
+  "watch_expect": "fay",
+  "pitch": "Customers of a small shop place orders. The manager confirms them.",
+  "source": "Written for this course. Every name and every password in it is made up."
+}

@@ -1,0 +1,245 @@
+{
+  "note": "Practice data written for this course. Edge records: 12 has a 60 character title, 19 has no details, 23 has an amount of 0. Record 8 belongs to account 4.",
+  "items": [
+    {
+      "id": 1,
+      "owner_id": 1,
+      "title": "Two ceramic mugs",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "new",
+      "amount": 2
+    },
+    {
+      "id": 2,
+      "owner_id": 2,
+      "title": "Notebook set, lined",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "approved",
+      "amount": 1
+    },
+    {
+      "id": 3,
+      "owner_id": 4,
+      "title": "Bake mix, chocolate",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "new",
+      "amount": 3
+    },
+    {
+      "id": 4,
+      "owner_id": 3,
+      "title": "Sticker pack, planets",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "declined",
+      "amount": 5
+    },
+    {
+      "id": 5,
+      "owner_id": 5,
+      "title": "Gift card, small",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "approved",
+      "amount": 1
+    },
+    {
+      "id": 6,
+      "owner_id": 6,
+      "title": "Wool socks, blue",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "new",
+      "amount": 2
+    },
+    {
+      "id": 7,
+      "owner_id": 2,
+      "title": "Tote bag, canvas",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "new",
+      "amount": 1
+    },
+    {
+      "id": 8,
+      "owner_id": 4,
+      "title": "Gift wrap for the O'Neil order",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "approved",
+      "amount": 1
+    },
+    {
+      "id": 9,
+      "owner_id": 7,
+      "title": "Desk lamp, clip on",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "new",
+      "amount": 1
+    },
+    {
+      "id": 10,
+      "owner_id": 8,
+      "title": "Plant pot, medium",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "declined",
+      "amount": 2
+    },
+    {
+      "id": 11,
+      "owner_id": 9,
+      "title": "Tea sampler box",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "approved",
+      "amount": 1
+    },
+    {
+      "id": 12,
+      "owner_id": 1,
+      "title": "Hand painted ceramic serving bowl with a matching wood spoon",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "new",
+      "amount": 1
+    },
+    {
+      "id": 13,
+      "owner_id": 3,
+      "title": "Pencil case, zip",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "new",
+      "amount": 3
+    },
+    {
+      "id": 14,
+      "owner_id": 5,
+      "title": "Phone stand, bamboo",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "approved",
+      "amount": 1
+    },
+    {
+      "id": 15,
+      "owner_id": 4,
+      "title": "Bake mix, lemon",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "new",
+      "amount": 2
+    },
+    {
+      "id": 16,
+      "owner_id": 6,
+      "title": "Scarf, striped",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "declined",
+      "amount": 1
+    },
+    {
+      "id": 17,
+      "owner_id": 7,
+      "title": "Candle, cedar",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "approved",
+      "amount": 4
+    },
+    {
+      "id": 18,
+      "owner_id": 8,
+      "title": "Water bottle, steel",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "new",
+      "amount": 2
+    },
+    {
+      "id": 19,
+      "owner_id": 9,
+      "title": "Puzzle, 500 pieces",
+      "details": "",
+      "status": "new",
+      "amount": 1
+    },
+    {
+      "id": 20,
+      "owner_id": 1,
+      "title": "Bookmarks, set of five",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "approved",
+      "amount": 6
+    },
+    {
+      "id": 21,
+      "owner_id": 2,
+      "title": "Coasters, cork",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "new",
+      "amount": 4
+    },
+    {
+      "id": 22,
+      "owner_id": 3,
+      "title": "Postcards, city views",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "declined",
+      "amount": 2
+    },
+    {
+      "id": 23,
+      "owner_id": 5,
+      "title": "Sample tea bags",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "approved",
+      "amount": 0
+    },
+    {
+      "id": 24,
+      "owner_id": 6,
+      "title": "Picture frame, small",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "new",
+      "amount": 1
+    },
+    {
+      "id": 25,
+      "owner_id": 7,
+      "title": "Keychain, enamel",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "new",
+      "amount": 3
+    },
+    {
+      "id": 26,
+      "owner_id": 8,
+      "title": "Apron, kitchen",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "approved",
+      "amount": 1
+    },
+    {
+      "id": 27,
+      "owner_id": 9,
+      "title": "Mug, travel",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "new",
+      "amount": 2
+    },
+    {
+      "id": 28,
+      "owner_id": 1,
+      "title": "Pens, gel, set",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "declined",
+      "amount": 5
+    },
+    {
+      "id": 29,
+      "owner_id": 2,
+      "title": "Blanket, throw",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "approved",
+      "amount": 1
+    },
+    {
+      "id": 30,
+      "owner_id": 3,
+      "title": "Calendar, wall",
+      "details": "Pick up after 4 on weekdays.",
+      "status": "new",
+      "amount": 1
+    }
+  ]
+}

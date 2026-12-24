@@ -1,0 +1,14 @@
+{
+  "name": "Defend It",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "postCreateCommand": "pip install -r requirements.txt && python go.py reset",
+  "customizations": {
+    "vscode": {
+      "extensions": ["GitHub.copilot", "GitHub.copilot-chat"],
+      "settings": {
+        "github.copilot.enable": { "*": false },
+        "editor.inlineSuggest.enabled": false
+      }
+    }
+  }
+}
