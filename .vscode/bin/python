@@ -1,0 +1,4 @@
+#!/bin/sh
+# A Mac has python3 and no python. VS Code's terminal puts this folder on PATH (.vscode/settings.json),
+# so python works there the way it does on Windows and in a codespace.
+exec python3 "$@"

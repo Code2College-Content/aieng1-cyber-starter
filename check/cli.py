@@ -10,6 +10,7 @@ import sys
 from check import core
 
 VERBS = [
+    ("ready", "before session 1: is this laptop set up for class?"),
     ("reset", "build the database again from the sample data"),
     ("option a|b|c", "pick your option: its pack goes into case/, your own files stay"),
     ("name", "give your project its name and tagline"),
@@ -26,6 +27,7 @@ VERBS = [
     ("checkpoint sNN", "restore the reference build at session NN; your case/ and SPEC.md stay"),
     ("restore baseline|mine", "put baseline/ back, or start case/mine.json again"),
     ("check sNN | check freeze", "run the session check and print the line to paste"),
+    ('save "WHAT" | save v1 | save v2', "save your work and send it to GitHub, or name version 1 or 2"),
     ("run", "start a real server, if you want to see one (never needed)"),
 ]
 DB = os.path.join(core.ROOT, "app.db")
@@ -70,7 +72,7 @@ def write_spec_head(key):
     spec_path = os.path.join(core.ROOT, "SPEC.md")
     old = core.read_text(spec_path)
     tail = old[old.index("\n## 6."):] if "\n## 6." in old else core.read_text(os.path.join(core.ROOT, "check", "spec_tail.md"))
-    with open(spec_path, "w", encoding="utf-8") as f:
+    with open(spec_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(head.rstrip("\n") + "\n" + tail)
 
 
@@ -115,13 +117,16 @@ def parse_body(parts):
     return body
 
 
+def ensure_db():
+    """A new laptop has no database yet. Build it once, the way a codespace does when it's made."""
+    if not (os.path.exists(DB) and os.path.exists(BASE_DB)):
+        v_reset([])
+
+
 def make_app(pkg):
     appmod = importlib.import_module(pkg + ".app")
-    path = DB if pkg == "desk" else BASE_DB
-    if not os.path.exists(path):
-        print("no such table: the database isn't built yet. Run python go.py reset.")
-        sys.exit(1)
-    return appmod.create_app(path, LOG, core.CASE, break_flag=BREAK)
+    ensure_db()
+    return appmod.create_app(DB if pkg == "desk" else BASE_DB, LOG, core.CASE, break_flag=BREAK)
 
 
 def v_as(args):
@@ -394,7 +399,7 @@ def v_register(args):
         print("Use it like this: python go.py register, or register add, rate, treat or fix. Example: python go.py register rate W1")
         return 1
     lines, last = register_table()
-    with open(os.path.join(core.CASE, "register.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join(core.CASE, "register.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("# Risk register\n\nWritten by python go.py register from case/mine.json. Highest score first.\n\n")
         f.write("\n".join(lines) + "\n\n" + last + "\n")
     for line in short_table():
@@ -456,9 +461,7 @@ def v_rule(args):
 
 def v_peek(args):
     import sqlite3
-    if not os.path.exists(DB):
-        print("no such table: run python go.py reset first.")
-        return 1
+    ensure_db()
     con = sqlite3.connect(DB)
     print(f"{'id':<4}{'username':<10}{'role':<8}password (as stored)")
     for row in con.execute("SELECT id, username, role, password FROM users ORDER BY id"):
@@ -525,7 +528,7 @@ def prove_save(args):
             print(f"  Where, filled in for you: {where}")
         why = ask_kept("  Why it matters to your organization: ", old["Why it matters"])
         os.makedirs(os.path.join(core.CASE, "findings"), exist_ok=True)
-        with open(core.findings_file(wid), "w", encoding="utf-8") as f:
+        with open(core.findings_file(wid), "w", encoding="utf-8", newline="\n") as f:
             f.write(f"# {wid}: {core.WEAKNESSES[wid][1]}\n\nWhat is wrong: {what}\nWhere: {where}\nWhy it matters: {why}\n\n")
             f.write("## Evidence, saved by python go.py prove save\n\nBefore is the app as given (baseline). After is mine.\n\n")
             f.write("\n".join("    " + x for x in lines) + "\n")
@@ -603,7 +606,7 @@ def prove_report():
         y += 26
     out.append("</svg>")
     os.makedirs(os.path.join(core.ROOT, "showcase"), exist_ok=True)
-    with open(os.path.join(core.ROOT, "showcase", "report.svg"), "w", encoding="utf-8") as f:
+    with open(os.path.join(core.ROOT, "showcase", "report.svg"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(out) + "\n")
     print(f"Wrote showcase/report.svg: {len(rows)} findings and your top {len(top)} risks.")
     closed = [(wid, what) for wid, what, before, after in rows if (before, after) == ("OPEN", "CLOSED")]
@@ -636,7 +639,7 @@ def write_before_after(closed):
         lines.append(f"| {wid} | {in_markdown(said or what)} | "
                      + (f"[Open, then closed](case/findings/{wid}.md)" if has_file else "Open, then closed") + " |")
     before, after = text[:found.end()].rstrip("\n"), text[found.end():]
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(before + "\n\n" + "\n".join(lines).rstrip("\n") + "\n" + ("\n" + after if after else ""))
     return True
 
@@ -695,6 +698,7 @@ def v_checkpoint(args):
         print(f"This copy has no checkpoint {tag}. Copy the template again, or ask with I'm stuck.")
         return 1
     side = f"before-cp{tag[1:]}"
+    say_identity(core.ensure_identity())
     core.git("add", "-A")
     code, tree = core.git("write-tree")
     if code == 0:
@@ -704,7 +708,7 @@ def v_checkpoint(args):
             print(f"Your work so far is kept on the branch {side}.")
     for folder in ("desk", "proof"):
         shutil.rmtree(os.path.join(core.ROOT, folder), ignore_errors=True)
-        shutil.copytree(os.path.join(pack, folder), os.path.join(core.ROOT, folder))
+        shutil.copytree(os.path.join(pack, folder), os.path.join(core.ROOT, folder), dirs_exist_ok=True)
     rule_note = ""
     if os.path.isdir(os.path.join(pack, "rule")):
         from check import conditions
@@ -746,10 +750,10 @@ def v_checkpoint(args):
             os.makedirs(os.path.dirname(path), exist_ok=True)
             lines = text.splitlines()
             marked = "\n".join(lines[:1] + ["", f"Sample from checkpoint {tag}. Rewrite it in your own words."] + lines[1:])
-            with open(path, "w", encoding="utf-8") as f:
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
                 f.write(marked + "\n")
             filled.append(rel)
-    with open(os.path.join(core.ROOT, ".checkpoint"), "w", encoding="utf-8") as f:
+    with open(os.path.join(core.ROOT, ".checkpoint"), "w", encoding="utf-8", newline="\n") as f:
         f.write(f"cp{tag[1:]}\n")
     n = int(tag[1:])
     for t, since in (("v1", 8), ("v2", 15)):
@@ -787,6 +791,179 @@ def v_restore(args):
         return 1
 
 
+# ---------- save ----------
+
+VERSIONS = {"v1": "version 1", "v2": "version 2"}
+SIGN_IN = ("authentication failed", "could not read username", "could not read password", "terminal prompts disabled",
+           "permission denied", "permission to", "403", "401", "invalid username or password", "repository not found")
+OFFLINE = ("could not resolve host", "failed to connect", "couldn't connect", "timed out", "connection refused",
+           "network is unreachable", "could not read from remote")
+
+
+def say_identity(who):
+    if who:
+        print(f"Git didn't know your name here, so this project signs your saves as {who}.")
+
+
+def not_sent(out):
+    """One sentence for why GitHub didn't take it. The save itself is on this computer either way."""
+    low = out.lower()
+    if any(w in low for w in SIGN_IN):
+        return ("Saved on this computer, but GitHub didn't let it in: type the same command again "
+                "and sign in to GitHub when a window asks.")
+    if any(w in low for w in OFFLINE):
+        return "Saved on this computer, but GitHub couldn't be reached: check that you're online, then type the same command again."
+    return "Saved on this computer, but GitHub didn't take it. Git says: " + (out.splitlines()[-1] if out else "nothing")
+
+
+def v_save(args):
+    words = " ".join(args).strip()
+    version = words.lower() if words.lower() in VERSIONS else ""
+    message = VERSIONS.get(version) or words or "save"
+    if core.git("rev-parse", "--is-inside-work-tree")[1] != "true":
+        print("This folder has no Git history, so nothing was saved: in VS Code, clone your copy from GitHub "
+              "(Clone Git Repository) and work in that folder.")
+        return 1
+    say_identity(core.ensure_identity())
+    core.git("add", "-A")
+    changed = [x for x in core.git("diff", "--cached", "--name-only")[1].splitlines() if x.strip()]
+    if changed:
+        code, out = core.git_said("commit", "-q", "-m", message)
+        if code != 0:
+            print("Git didn't make the save. Git says: " + (out.splitlines()[-1] if out else "nothing"))
+            return 1
+    old = core.git("rev-parse", "-q", "--verify", f"refs/tags/{version}^{{commit}}")[1] if version else ""
+    if version:
+        core.git("tag", "-f", version)
+    if not core.git("config", "--get", "remote.origin.url")[1]:
+        print("Saved on this computer only, because this project has no GitHub address (no remote called origin): "
+              "ask your teacher to connect it.")
+        return 1
+    branch = core.git("rev-parse", "--abbrev-ref", "HEAD")[1]
+    if branch in ("", "HEAD"):
+        print("Saved on this computer, but you're not on a branch, so nothing was sent: ask your teacher.")
+        return 1
+    code, ahead = core.git("rev-list", "--count", f"origin/{branch}..HEAD")
+    sent, brought = False, False
+    if changed or code != 0 or ahead != "0":
+        code, out = core.git_said("push", "-u", "origin", branch)
+        if code != 0 and any(w in out for w in ("[rejected]", "fetch first", "non-fast-forward")):
+            # GitHub has a save this computer doesn't, from a codespace or another computer: bring it in, then send.
+            code, out = core.git_said("pull", "--no-rebase", "--no-edit", "origin", branch)
+            if code != 0:
+                if core.git("rev-parse", "-q", "--verify", "MERGE_HEAD")[0] == 0:
+                    core.git("merge", "--abort")
+                    print("Saved on this computer, but GitHub has changes to the same lines from somewhere else, "
+                          "so nothing was sent: show your teacher this message.")
+                    return 1
+                print(not_sent(out))
+                return 1
+            brought = True
+            if version:
+                core.git("tag", "-f", version)
+            code, out = core.git_said("push", "-u", "origin", branch)
+        if code != 0:
+            print(not_sent(out))
+            return 1
+        sent = "Everything up-to-date" not in out
+    if version:
+        code, out = core.git_said("push", "-f", "origin", f"refs/tags/{version}")
+        if code != 0:
+            print(not_sent(out))
+            return 1
+    if brought:
+        print("GitHub had a save this computer didn't (from a codespace or another computer), so it came in first.")
+    if changed:
+        print(f'Saved {len(changed)} changed file{"" if len(changed) == 1 else "s"} as "{message}" and sent it to GitHub.')
+    elif sent:
+        print("Sent your earlier saves to GitHub. Nothing new since then.")
+    elif not version:
+        print("Nothing new to save: GitHub already has all your work.")
+    if version:
+        head = core.git("rev-parse", "HEAD")[1]
+        moved = "already names" if old == head else "moved to" if old else "now names"
+        print(f"{version} {moved} your last save, on GitHub too.")
+    return 0
+
+
+# ---------- ready ----------
+
+def cloud_folder():
+    """OneDrive or iCloud, as far as the project's path tells (the path as typed, and with its links followed)."""
+    here = os.path.normcase(os.path.realpath(core.ROOT))
+    for var in ("OneDrive", "OneDriveConsumer", "OneDriveCommercial"):
+        base = os.environ.get(var)
+        if base and (here + os.sep).startswith(os.path.normcase(os.path.realpath(base)) + os.sep):
+            return "OneDrive"
+    parts = [x.lower() for x in re.split(r"[\\/]", core.ROOT + os.sep + here)]
+    if any(x.startswith("onedrive") for x in parts):
+        return "OneDrive"
+    if "mobile documents" in parts or "com~apple~clouddocs" in parts or any("icloud" in x for x in parts):
+        return "iCloud"
+    return ""
+
+
+def v_ready(args):
+    """Get ready's last step, at home before session 1. One line for each thing a class needs."""
+    import platform
+    from importlib import metadata
+    fixes = []
+    print(f"Python {platform.python_version()} with Flask {metadata.version('flask')} and Werkzeug {metadata.version('werkzeug')}: ok")
+    try:
+        answer = make_app("desk").test_client().get("/health").status_code
+    except Exception as error:  # noqa: BLE001
+        answer = f"{type(error).__name__}: {error}"
+    print("The app answers: " + ("ok" if answer == 200 else "no"))
+    if answer != 200:
+        fixes.append(f"The app doesn't answer yet ({answer}): ask your teacher before session 1.")
+    own = False
+    if shutil.which("git") is None:
+        print("Git: not installed")
+        fixes.append("Git isn't installed on this computer: install it (Get ready says how), then type python go.py ready again.")
+    elif core.git("rev-parse", "--is-inside-work-tree")[1] != "true":
+        print("Your own copy on GitHub: no")
+        fixes.append("This folder has no Git history: in VS Code, clone your copy from GitHub (Clone Git Repository) and open that folder.")
+    else:
+        url = core.git("config", "--get", "remote.origin.url")[1]
+        who = core.github_name()
+        repo = re.sub(r"\.git$", "", url.rstrip("/").rsplit("/", 1)[-1]) if url else ""
+        if not url:
+            fixes.append("This project has no GitHub address: in VS Code, clone your copy from GitHub (Clone Git Repository) and open that folder.")
+        elif not who:
+            fixes.append(f"This project's address isn't on GitHub ({url}): in VS Code, clone your copy from GitHub and open that folder.")
+        elif who.lower() in ("code2college", "code2college-content"):
+            fixes.append("This is Code2College's starter, not your own copy: on its GitHub page press Use this template "
+                         "to make your copy, then clone your copy in VS Code and open that folder.")
+        else:
+            own = True
+        print(f"Your own copy on GitHub ({who}/{repo}): ok" if own else "Your own copy on GitHub: no")
+    if own:
+        set_now = core.ensure_identity()
+        print(f"Git's name for your saves: {core.git('config', 'user.name')[1]}" + (" (set now, for this project)" if set_now else ""))
+        # A dry run signs in the way a save does (on Windows the first one opens a sign in window) and changes nothing.
+        code, out = core.git_said("push", "--dry-run", "origin", "HEAD:refs/heads/ready-check")
+        print("Saving to GitHub: " + ("ok" if code == 0 else "no"))
+        if code != 0:
+            low = out.lower()
+            if any(w in low for w in SIGN_IN):
+                fixes.append("GitHub didn't let this computer in: type python go.py ready again and sign in to GitHub when a window asks.")
+            elif any(w in low for w in OFFLINE):
+                fixes.append("GitHub couldn't be reached: check that you're online, then type python go.py ready again.")
+            else:
+                fixes.append("GitHub didn't take the test save. Git says: " + (out.splitlines()[-1] if out else "nothing"))
+    cloud = cloud_folder()
+    print("The folder isn't in OneDrive or iCloud: " + ("ok" if not cloud else f"it's in {cloud}"))
+    if cloud:
+        fixes.append(f"This folder is inside {cloud}: clone your copy again into a folder that isn't in OneDrive or iCloud, and work there.")
+    if not fixes:
+        print("Ready for session 1.")
+        return 0
+    print(f"Almost ready: {len(fixes)} thing{'' if len(fixes) == 1 else 's'} to fix.")
+    for f in fixes:
+        print(f)
+    return 1
+
+
 # ---------- check, run ----------
 
 def v_check(args):
@@ -809,7 +986,7 @@ def v_check(args):
 def v_run(args):
     app = make_app("desk")
     print("Starting a real server. Press Control and C to stop it.")
-    app.run(port=5000)
+    app.run(port=8000)  # not 5000: on a Mac, AirPlay Receiver has that one
 
 
 def main():

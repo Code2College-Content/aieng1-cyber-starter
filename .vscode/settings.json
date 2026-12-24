@@ -1,0 +1,11 @@
+{
+  "terminal.integrated.defaultProfile.windows": "Git Bash",
+  "terminal.integrated.defaultProfile.osx": "bash",
+  "terminal.integrated.env.osx": {
+    "BASH_SILENCE_DEPRECATION_WARNING": "1",
+    "PATH": "${workspaceFolder}/.vscode/bin:${env:PATH}"
+  },
+  "github.copilot.enable": { "*": false },
+  "editor.inlineSuggest.enabled": false,
+  "files.eol": "\n"
+}

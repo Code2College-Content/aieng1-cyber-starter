@@ -8,3 +8,7 @@ logs/
 __pycache__/
 *.pyc
 case/mine.json.broken
+# The project's own Python, made by the first python go.py on a laptop
+.venv/
+# A Mac's Finder leaves these in folders it opens
+.DS_Store

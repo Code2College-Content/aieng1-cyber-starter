@@ -14,6 +14,13 @@ import tempfile
 import textwrap
 
 from flask.testing import FlaskClient
+from werkzeug import security
+
+if not hasattr(hashlib, "scrypt"):
+    # The Mac's own Python 3.9 (Apple's, from the command line tools) has no scrypt, Werkzeug's default. There,
+    # generate_password_hash makes Werkzeug's pbkdf2 instead: salted and slow too, never the password itself. With
+    # 150,000 rounds it takes about as long as scrypt does, so every check takes as long as everywhere else.
+    security.generate_password_hash.__defaults__ = ("pbkdf2:sha256:150000", 16)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASE = os.path.join(ROOT, "case")
@@ -45,7 +52,7 @@ def read_json(path, default=None):
 
 
 def write_json(path, data):
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
@@ -156,10 +163,42 @@ def table_rows(text):
 
 def git(*args):
     try:
-        r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=20)
+        r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", timeout=20)
         return r.returncode, r.stdout.strip()
     except (OSError, subprocess.SubprocessError):
         return 1, ""
+
+
+def git_said(*args):
+    """git with everything it printed, for the save. No time limit: a sign in window may be waiting for the student."""
+    try:
+        r = subprocess.run(["git", *args], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                           encoding="utf-8", errors="replace")
+        return r.returncode, r.stdout.strip()
+    except (OSError, subprocess.SubprocessError) as error:
+        return 1, str(error)
+
+
+def github_name():
+    """The GitHub username in the project's address, like you in https://github.com/you/defend-it.git."""
+    url = git("config", "--get", "remote.origin.url")[1]
+    m = re.search(r"github\.com[:/]+([A-Za-z0-9][A-Za-z0-9-]*)/", url)
+    return m.group(1) if m else ""
+
+
+def ensure_identity():
+    """A new laptop's Git has no name and email, and Git won't save without them. This project gets the GitHub
+    username from its address and username@users.noreply.github.com, for this project only. Returns the name it set."""
+    name, email = git("config", "user.name")[1], git("config", "user.email")[1]
+    if name and email:
+        return ""
+    who = github_name()
+    if not name:
+        git("config", "user.name", who or "student")
+    if not email:
+        git("config", "user.email", f"{who}@users.noreply.github.com" if who else "student@localhost")
+    return who or "student"
 
 
 # ---------- the two apps ----------
@@ -385,7 +424,9 @@ def file_hashes(folder):
                 continue
             p = os.path.join(dirpath, name)
             with open(p, "rb") as f:
-                out[os.path.relpath(p, ROOT)] = hashlib.sha256(f.read()).hexdigest()
+                # The same key and hash on Windows: forward slashes, and line ends counted as on a Mac.
+                key = os.path.relpath(p, ROOT).replace(os.sep, "/")
+                out[key] = hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()
     return out
 
 

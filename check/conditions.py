@@ -608,7 +608,7 @@ def c_trouble():
 def c_marked():
     code, out = core.git("tag", "--list", "v2")
     if out.strip() != "v2":
-        return False, "There's no v2 tag yet. Commit, tag it v2 and push. " + step(15, 5)
+        return False, "There's no v2 tag yet. Type python go.py save v2. " + step(15, 5)
     return True, ""
 
 
@@ -659,8 +659,9 @@ def ahead_count():
     others = [k for k in ("a", "b", "c") if k != ext_flag()]
     if any(ext_checks(k)[0] for k in others):
         n += 1
-    code, out = core.git("log", "--merges", "--oneline", "-1")
-    if out:
+    # A merge of the student's own counts. The merges python go.py save makes when GitHub has a newer save don't.
+    code, out = core.git("log", "--merges", "--format=%s")
+    if any(s and not re.match(r"Merge (branch '[^']+' of |remote-tracking branch 'origin/)", s) for s in out.splitlines()):
         n += 1
     text = core.read_text(os.path.join(core.ROOT, "README.md"))
     if "How the defenses fit together" in text:
@@ -678,13 +679,18 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+]+@[A-Za-z0-9.]+\.[A-Za-z]{2,}")
 PHONE = re.compile(r"\(?\b\d{3}\)?[ .]\d{3}[ .]\d{4}\b")
 
 
+def rel_path(p):
+    """desk/routes.py, with a forward slash on Windows too."""
+    return os.path.relpath(p, core.ROOT).replace(os.sep, "/")
+
+
 def tracked_files():
     code, out = core.git("ls-files")
     if code != 0 or not out:
         files = []
         for dirpath, dirnames, names in os.walk(core.ROOT):
             dirnames[:] = [d for d in dirnames if d not in (".git", "__pycache__", "logs")]
-            files += [os.path.relpath(os.path.join(dirpath, n), core.ROOT) for n in names
+            files += [rel_path(os.path.join(dirpath, n)) for n in names
                       if not n.endswith((".db", ".pyc")) and n != ".break"]
         return files
     return out.splitlines()
@@ -732,7 +738,7 @@ def safe_problems():
     for p in code_files():
         text = core.read_text(p)
         if imports_of(p) & NETWORK or re.search(r"https?://", text):
-            found.append(os.path.relpath(p, core.ROOT))
+            found.append(rel_path(p))
     return sorted(set(found))
 
 
@@ -745,12 +751,13 @@ def stack_problems():
     for p in code_files():
         extra = imports_of(p) - STDLIB - LOCAL
         if extra:
-            found.append(os.path.relpath(p, core.ROOT))
+            found.append(rel_path(p))
     for dirpath, dirnames, names in os.walk(os.path.join(core.ROOT, "desk")):
         dirnames[:] = [d for d in dirnames if d != "__pycache__"]
         for n in names:
-            if not n.endswith((".py", ".sql", ".pyc")):
-                found.append(os.path.relpath(os.path.join(dirpath, n), core.ROOT))
+            # Hidden files are the computer's, not the app's: a Mac's Finder leaves .DS_Store in folders it opens.
+            if not n.endswith((".py", ".sql", ".pyc")) and not n.startswith("."):
+                found.append(rel_path(os.path.join(dirpath, n)))
     return sorted(set(found))
 
 

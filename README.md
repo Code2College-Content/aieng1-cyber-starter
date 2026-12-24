@@ -9,7 +9,7 @@ This is practice work for AI Engineering I: Cybersecurity. The app in `baseline/
 
 ## The five rules
 
-1. **Your sandbox only.** Every test goes to the app in your own codespace. The tools in this course can't reach anything else. You never point a test at a real site, network, account or person. Getting into a computer or account without permission is a crime (in the U.S., the Computer Fraud and Abuse Act).
+1. **Your sandbox only.** Every test goes to the app in your own project, on your laptop or in your codespace. The tools in this course can't reach anything else. You never point a test at a real site, network, account or person. Getting into a computer or account without permission is a crime (in the U.S., the Computer Fraud and Abuse Act).
 2. **No attack tools.** No scanner, password cracker, phishing kit or password list, on any device. Every test here is one request you wrote and can explain.
 3. **Hints before answers.** When you're finding or proving a weakness, ask your assistant for a hint, not the answer. When you ask for a fix, you read it, run it and prove it.
 4. **Prove it, then fix it.** A finding counts when the same proof says OPEN on the app you were given and CLOSED on yours.
@@ -17,13 +17,15 @@ This is practice work for AI Engineering I: Cybersecurity. The app in `baseline/
 
 ## Start it
 
-1. Open your repository in a codespace. The first time, it installs Flask and builds the database by itself. That takes a few minutes.
-2. In the terminal run `python go.py as nobody GET /health`. It prints `200 {"ok": true}`.
-3. Run `python go.py prove`. It prints a table with one row for each weakness.
+1. Open VS Code and your project. In the terminal type `python go.py as nobody GET /health`. The first time, it gets two Python packages and builds the database by itself, in about a minute. Then it prints `200 {"ok": true}`.
+2. Type `python go.py prove`. It prints a table with one row for each weakness.
+3. At the end of class type `python go.py save "session 1"`, with that session's number. It saves your work and sends it to GitHub.
 
-Run `python go.py` with nothing after it to see every verb.
+Type `python go.py` with nothing after it to see every verb.
 
-Won't start? Run `pip install -r requirements.txt`, then `python go.py reset`. Red text names the file and the line. "baseline changed"? Run `python go.py restore baseline`.
+In a codespace? The first time, it installs Flask and builds the database by itself. That takes a few minutes. Then the same commands work.
+
+Won't start? It prints one sentence that says what to do. A Python error names the file and the line. "baseline changed"? Type `python go.py restore baseline`.
 
 ## What's where
 
@@ -37,4 +39,4 @@ Won't start? Run `pip install -r requirements.txt`, then `python go.py reset`. R
 | `check/` | The session check and the tools behind `python go.py`. Never edit it |
 | `showcase/` | The report picture for your showcase |
 
-Stop your codespace at the end of class, so you keep your free hours.
+In a codespace? Stop it at the end of class, so you keep your free hours.

@@ -26,7 +26,7 @@ In: the app as you were given it (`baseline/`, never edited), your copy of it (`
 | AC8 | Each of W1 to W4 has a findings file with what, where and why it matters in my words, and the before and after evidence saved by the proof tool | Open `case/findings/W1.md` to `W4.md` | M4 | |
 
 ## 5. Out of scope (provided)
-Testing anything outside your own codespace. Attack tools, scanners and password lists. Any real person's information. Encrypting the database, HTTPS, networks and firewalls. Putting the app on the public internet. The security of AI features, a threat model of a larger system and an incident runbook (that's AI Engineering II: Cybersecurity).
+Testing anything outside your own project. Attack tools, scanners and password lists. Any real person's information. Encrypting the database, HTTPS, networks and firewalls. Putting the app on the public internet. The security of AI features, a threat model of a larger system and an incident runbook (that's AI Engineering II: Cybersecurity).
 
 ## 6. My signature feature (session 7)
 Frame:
